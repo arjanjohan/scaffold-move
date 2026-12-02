@@ -24,14 +24,14 @@
     "move:check-types": "yarn workspace @scaffold-move/move check-types",
     "next:build": "yarn workspace @scaffold-move/nextjs build",
     "next:serve": "yarn workspace @scaffold-move/nextjs serve",
-    "postinstall": "husky install",
+    "postinstall": "husky",
     "precommit": "lint-staged",
     "vercel": "yarn workspace @scaffold-move/nextjs vercel",
     "vercel:yolo": "yarn workspace @scaffold-move/nextjs vercel:yolo"
   },
   "packageManager": "yarn@3.2.3",
   "devDependencies": {
-    "husky": "^8.0.3",
+    "husky": "^9.1.7",
     "lint-staged": "^13.3.0"
   },
   "engines": {
