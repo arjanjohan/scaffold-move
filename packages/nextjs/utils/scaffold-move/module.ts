@@ -48,12 +48,14 @@ type ExtractMoveReturns<T extends readonly string[]> = {
 
 // Get all view functions for a module
 type ViewFunctions<TModule extends GenericModule> = {
-  [K in TModule["abi"]["exposed_functions"][number]["name"] as Extract<
-    TModule["abi"]["exposed_functions"][number],
-    { name: K }
-  >["is_view"] extends true
-    ? K
-    : never]: Extract<TModule["abi"]["exposed_functions"][number], { name: K; is_view: true }> extends infer F extends
+  [
+    K in TModule["abi"]["exposed_functions"][number]["name"] as Extract<
+      TModule["abi"]["exposed_functions"][number],
+      { name: K }
+    >["is_view"] extends true
+      ? K
+      : never
+  ]: Extract<TModule["abi"]["exposed_functions"][number], { name: K; is_view: true }> extends infer F extends
     MoveFunction
     ? {
         args: ExtractMoveParams<F["params"]>;
@@ -83,12 +85,14 @@ export type ModuleViewFunctionNames<TModuleName extends keyof Modules> = keyof M
 
 // Get all non-view functions for a module
 type EntryFunctions<TModule extends GenericModule> = {
-  [K in TModule["abi"]["exposed_functions"][number]["name"] as Extract<
-    TModule["abi"]["exposed_functions"][number],
-    { name: K }
-  >["is_entry"] extends true
-    ? K
-    : never]: Extract<TModule["abi"]["exposed_functions"][number], { name: K; is_entry: true }> extends infer F extends
+  [
+    K in TModule["abi"]["exposed_functions"][number]["name"] as Extract<
+      TModule["abi"]["exposed_functions"][number],
+      { name: K }
+    >["is_entry"] extends true
+      ? K
+      : never
+  ]: Extract<TModule["abi"]["exposed_functions"][number], { name: K; is_entry: true }> extends infer F extends
     MoveFunction
     ? {
         args: ExtractMoveParams<F["params"]>;
@@ -206,7 +210,7 @@ export type ModuleName = keyof Modules;
 export type Module<TModuleName extends ModuleName> = Modules[TModuleName];
 
 export enum ModuleCodeStatus {
-  "LOADING",
-  "DEPLOYED",
-  "NOT_FOUND",
+  LOADING,
+  DEPLOYED,
+  NOT_FOUND,
 }
