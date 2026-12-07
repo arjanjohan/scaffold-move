@@ -1,6 +1,6 @@
 {
   "name": "@scaffold-move/move",
-  "packageManager": "yarn@3.2.3",
+  "packageManager": "yarn@4.18.1",
   "scripts": {
     "account": "ts-node scripts/init-account.ts",
     "chain": "ts-node scripts/chain.ts",

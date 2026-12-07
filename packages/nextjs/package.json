@@ -10,8 +10,8 @@
     "lint": "eslint --ext .js,.jsx,.ts,.tsx app components",
     "format": "prettier --write . '!(node_modules|.next|modules)/**/*'",
     "check-types": "node -e \"require('fs').rmSync('.next/types', { recursive: true, force: true })\" && next typegen && tsc --noEmit --incremental",
-    "vercel": "vercel",
-    "vercel:yolo": "vercel --build-env NEXT_PUBLIC_IGNORE_BUILD_ERROR=true"
+    "vercel": "vercel --build-env YARN_ENABLE_IMMUTABLE_INSTALLS=false --build-env ENABLE_EXPERIMENTAL_COREPACK=1",
+    "vercel:yolo": "vercel --build-env YARN_ENABLE_IMMUTABLE_INSTALLS=false --build-env ENABLE_EXPERIMENTAL_COREPACK=1 --build-env NEXT_PUBLIC_IGNORE_BUILD_ERROR=true"
   },
   "dependencies": {
     "@apollo/client": "^3.12.4",
